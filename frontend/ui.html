@@ -45,7 +45,7 @@
         </div>
         <div>
           <label>Enter Drug Name</label>
-          <input type="text" name="drug" placeholder="CLOPIDOGREL / CODEINE" required />
+          <input type="text" name="drugName" placeholder="CLOPIDOGREL / CODEINE" required />
         </div>
         <button type="submit">Submit</button>
       </form>
@@ -83,8 +83,10 @@
 
     const formData = new FormData(this);
 
-    const response = await fetch("/analyze", {
+    const token = localStorage.getItem("token");
+    const response = await fetch("http://localhost:5000/api/analyseRoutes/analyze", {
       method: "POST",
+      headers: { "Authorization": "Bearer " + token },
       body: formData
     });
 
