@@ -59,6 +59,8 @@
     </div>
   </div>
 
+  <script src="config.js"></script>
+
 <script>
   // 🔐 Token check
   const token = localStorage.getItem("token");
@@ -84,7 +86,7 @@
     const formData = new FormData(this);
 
     const token = localStorage.getItem("token");
-    const response = await fetch("http://localhost:5000/api/analyseRoutes/analyze", {
+    const response = await fetch(`${API_URL}/api/analyseRoutes/analyze`, {
       method: "POST",
       headers: { "Authorization": "Bearer " + token },
       body: formData
