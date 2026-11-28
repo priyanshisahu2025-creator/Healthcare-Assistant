@@ -1,0 +1,1 @@
+API_URL="https://healthcare-assistant-01vk.onrender.com"
